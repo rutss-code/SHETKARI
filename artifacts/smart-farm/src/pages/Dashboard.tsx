@@ -3,6 +3,7 @@ import { useTranslation } from '@/lib/translations';
 import { useAppStore } from '@/store/use-app-store';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { MetricCard } from '@/components/MetricCard';
+import { AnalyticsChart } from '@/components/AnalyticsChart';
 import { Link } from 'wouter';
 import { Droplets, ThermometerSun, Wind, Power, AlertTriangle, ArrowRight, CloudRain } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -12,7 +13,7 @@ export default function Dashboard() {
   const tr = useTranslation();
   
   const { data: sensorData, isLoading: isLoadingSensor } = useGetSensorData({
-    query: { refetchInterval: 5000 } // Auto refresh every 5s
+    query: { queryKey: ["sensorData"], refetchInterval: 5000 } // Auto refresh every 5s
   });
   
   const { data: weatherData, isLoading: isLoadingWeather } = useGetWeather();
@@ -40,7 +41,7 @@ export default function Dashboard() {
           <div className="relative z-10 p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="text-primary-foreground max-w-2xl">
               <h1 className="text-4xl md:text-5xl font-display font-bold mb-4 text-balance">
-                Smart Farming Intelligence
+                SHETKARI Intelligence
               </h1>
               <p className="text-primary-foreground/80 text-lg md:text-xl font-medium mb-8">
                 Real-time insights and AI recommendations for optimal crop health and yield.
@@ -59,19 +60,20 @@ export default function Dashboard() {
             {!isLoadingWeather && weatherData && (
               <div className="glass-card rounded-2xl p-6 min-w-[280px]">
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="p-3 bg-blue-500/20 rounded-xl text-blue-100">
+                  <div className="p-3 bg-blue-500/10 rounded-xl text-blue-600 drop-shadow-sm">
                     <CloudRain className="w-8 h-8" />
                   </div>
                   <div>
-                    <h3 className="text-white font-medium">{tr('weather.summary', language)}</h3>
-                    <p className="text-white/70 text-sm">{weatherData.description}</p>
+                    <h3 className="text-slate-900 font-bold text-lg">{tr("weather.summary", language)}</h3>
+                    <p className="text-slate-700 font-medium text-sm capitalize">{weatherData.description}</p>
                   </div>
                 </div>
                 {weatherData.alerts.length > 0 && (
-                  <div className="bg-red-500/20 border border-red-500/30 rounded-xl p-3 flex items-start gap-3">
-                    <AlertTriangle className="w-5 h-5 text-red-300 shrink-0" />
-                    <div>
-                      <p className="text-red-100 text-sm font-medium">{weatherData.alerts[0].message}</p>
+                  <div className="bg-red-600 border border-red-700 rounded-xl p-4 flex items-start gap-3 shadow-lg shadow-red-900/40 relative overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent pointer-events-none" />
+                    <AlertTriangle className="w-6 h-6 text-white shrink-0 animate-pulse drop-shadow-md z-10" />
+                    <div className="z-10">
+                      <p className="text-white text-sm font-bold tracking-wide drop-shadow-sm">{weatherData.alerts[0].message}</p>
                     </div>
                   </div>
                 )}
@@ -114,6 +116,9 @@ export default function Dashboard() {
             delay={0.4}
           />
         </div>
+
+        {/* Analytics Section */}
+        <AnalyticsChart currentData={sensorData} />
 
       </div>
     </AppLayout>

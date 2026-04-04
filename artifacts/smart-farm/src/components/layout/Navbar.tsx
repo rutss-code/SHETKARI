@@ -35,7 +35,7 @@ export function Navbar() {
               <Leaf className="w-6 h-6 text-white" />
             </div>
             <span className="font-display font-bold text-2xl tracking-tight text-foreground">
-              Smart<span className="text-primary">Farm</span>
+              SHET<span className="text-primary">KARI</span>
             </span>
           </div>
 

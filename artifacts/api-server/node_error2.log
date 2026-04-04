@@ -1,0 +1,43 @@
+﻿node : file:///C:/Users/ya
+shg/Downloads/Farm-Hub%202
+/Farm-Hub/artifacts/api-se
+rver/dist/index.mjs:32571
+At line:1 char:1
++ node ./dist/index.mjs 
+2>&1 | Out-File -Encoding 
+utf8 node_error2.log
++ 
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (f  
+  ile:///C:/User...inde   
+ x.mjs:32571:String) [    
+], RemoteException
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+  throw new Error(
+        ^
+
+Error: PORT environment 
+variable is required but 
+was not provided.
+    at file:///C:/Users/ya
+shg/Downloads/Farm-Hub%202
+/Farm-Hub/artifacts/api-se
+rver/dist/index.mjs:32571:
+9
+    at ModuleJob.run (node
+:internal/modules/esm/modu
+le_job:343:25)
+    at async onImport.trac
+ePromise.__proto__ (node:i
+nternal/modules/esm/loader
+:665:26)
+    at async asyncRunEntry
+PointWithESMLoader (node:i
+nternal/modules/run_main:1
+17:5)
+
+Node.js v22.21.0
