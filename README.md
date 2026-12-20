@@ -2,25 +2,6 @@
 
 An end-to-end **smart irrigation, soil nutrient management, and crop monitoring system** combining **ESP32 sensor ingestion**, a **physics-based hardware-in-the-loop (HIL) simulator**, a **FastAPI multi-model ML inference service**, a **multilingual React dashboard** (English, Hindi, Marathi), and a **Twilio WhatsApp alert bot**.
 
-Built as an applied **Physical / Embedded AI** prototype with graceful degradation: when edge hardware or specific ML models are offline, the backend automatically switches to deterministic physics simulation and rule-based safety fallbacks.
-
----
-
-## Table of Contents
-
-- [Key Capabilities](#key-capabilities)
-- [System Architecture](#system-architecture)
-- [Repository Structure](#repository-structure)
-- [ML Models & Inference Service](#ml-models--inference-service)
-- [Tech Stack](#tech-stack)
-- [Prerequisites](#prerequisites)
-- [Quick Start (Local Development)](#quick-start-local-development)
-- [Environment Variables](#environment-variables)
-- [API Reference](#api-reference)
-- [Deployment](#deployment)
-- [Known Limitations & Embedded AI Roadmap](#known-limitations--embedded-ai-roadmap)
-- [License](#license)
-
 ---
 
 ## Key Capabilities
