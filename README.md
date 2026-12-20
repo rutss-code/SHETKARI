@@ -283,22 +283,11 @@ Interactive OpenAPI docs for the ML service are auto-generated at `http://localh
 
 ---
 
-## Known Limitations & Embedded AI Roadmap
+## Known Limitations 
 
 ### Current Engineering Limitations
 - **State persistence**: Telemetry and simulator history currently live in memory (`shared-state.ts`); PostgreSQL/Drizzle schemas in `lib/db` are scaffolded but not yet wired to runtime routes.
 - **Hardcoded LAN defaults**: `ESP32_BASE_URL` defaults to a local development IP and should always be supplied via environment variable in production or multi-user deployments.
 - **Automated test suite**: End-to-end tests and GitHub Actions CI checks are not yet configured (a growth-stage smoke test script is included at `scripts/src/verify-ai.ts`).
 
-### Planned Research & Embedded AI Next Steps
-1. **On-device inference & quantization**: Convert the LSTM and growth-stage CNN models to **TensorFlow Lite / INT8 quantized** artifacts and benchmark latency, RAM, and flash footprint for edge/MCU targets (e.g., ESP32-S3 / ARM Cortex-M).
-2. **Low-overhead edge transport**: Replace HTTP polling with **MQTT / WebSockets** for deterministic telemetry delivery and actuator feedback.
-3. **Closed-loop firmware & hardware safety**: Publish versioned ESP32 firmware alongside hardware watchdog and failsafe pump-cutoff logic.
-4. **Satellite data & firmware**: Publish versioned ESP32 firmware with hardware watchdog failsafes, and connect live satellite imagery APIs to the precision-farming grid engine.
-5. **CI & reproducibility**: Pin all Python/Node lockfiles, add unit/integration tests, and automate typecheck + build verification via GitHub Actions.
-
 ---
-
-## License
-
-This project is licensed under the **MIT License** (see `package.json`).
