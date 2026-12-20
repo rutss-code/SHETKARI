@@ -256,14 +256,6 @@ Interactive OpenAPI docs for the ML service are auto-generated at `http://localh
 
 ---
 
-## Deployment
-
-- **ML Service (Render)**: Configured in [`render.yaml`](render.yaml) (`rootDir: ml-service`, Python `3.10.0`, Gunicorn + `UvicornWorker`).
-- **Frontend (Vercel)**: Configured in [`vercel.json`](vercel.json) to serve `artifacts/smart-farm/dist/public`.
-- **API Serverless Entry**: [`api/index.ts`](api/index.ts) re-exports the Express app for serverless hosting.
-
----
-
 ## Known Limitations 
 
 ### Current Engineering Limitations
