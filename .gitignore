@@ -50,3 +50,14 @@ testem.log
 .cache/
 .local/
 SHETKARI/
+
+# OS & logs
+.DS_Store
+build_log.txt
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+venv*/
+.venv/

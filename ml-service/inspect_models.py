@@ -5,10 +5,11 @@ import sklearn
 models = [
     "decision_tree_model.pkl",
     "random_forest_model.pkl",
-    "time_series_model.pkl"
+    "time_series_model.pkl",
+    "fertilizer_model.pkl",
 ]
 
-base_path = "/Users/rutuja/Downloads/Farm-Hub/ml-service"
+base_path = os.path.dirname(os.path.abspath(__file__))
 
 for model_name in models:
     path = os.path.join(base_path, model_name)
